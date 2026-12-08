@@ -92,6 +92,12 @@ export interface EditWidget {
   fill?: boolean;
 
   /**
+   * Response only. True if Reducto wrote a value to this widget, False if it was
+   * left empty. Ignored in requests.
+   */
+  filled?: boolean | null;
+
+  /**
    * Font size in points for this specific field. Takes priority over the global
    * font_size in EditOptions. If not set, falls back to the global font_size, then
    * to auto-calculated sizing.
