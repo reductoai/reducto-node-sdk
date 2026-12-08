@@ -277,7 +277,8 @@ export class Reducto extends Core.APIClient {
     fileId: string,
     options?: Core.RequestOptions,
   ): Core.APIPromise<TopLevelAPI.DeleteUploadResponse> {
-    return this.delete(`/upload/${fileId}`, options);
+    // file_id is `reducto://<uuid>`; encode it so proxies that merge slashes don't collapse `//`.
+    return this.delete(`/upload/${encodeURIComponent(fileId)}`, options);
   }
 
   /**
