@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.22.0 (2026-12-08)
+
+Full Changelog: [v0.21.0...v0.22.0](https://github.com/reductoai/reducto-node-sdk/compare/v0.21.0...v0.22.0)
+
+### Features
+
+* **parse:** add `settings.model: 'r-1-latest'` and `'r-1-mini-latest'`, which opt in to the newest R-1 checkpoints before they become the stable `r-1` / `r-1-mini` ([05f6ad2](https://github.com/reductoai/reducto-node-sdk/commit/05f6ad2))
+* **parse:** add `settings.auto_route`. With `model: 'r-1-mini'`, hard pages (charts, difficult handwriting, very complex tables) route to `r-1`. Hosted only, defaults to `false` ([05f6ad2](https://github.com/reductoai/reducto-node-sdk/commit/05f6ad2))
+* **edit:** responses include `warnings`, and form widgets include `filled` ([05f6ad2](https://github.com/reductoai/reducto-node-sdk/commit/05f6ad2))
+* **usage:** `extract_model` can be `'Deep Extract v4c'` ([05f6ad2](https://github.com/reductoai/reducto-node-sdk/commit/05f6ad2))
+
+### Bug Fixes
+
+* **upload:** `deleteUpload` now percent-encodes the `reducto://` file id in the request path. Since the API's proxy change around Nov 24 the unencoded `//` was collapsed and every delete returned 404 ([6fd93ee](https://github.com/reductoai/reducto-node-sdk/commit/6fd93ee))
+
+### Documentation
+
+* fix a broken docs link and add canonical Reducto links ([fda62ae](https://github.com/reductoai/reducto-node-sdk/commit/fda62ae))
+
 ## 0.21.0 (2026-11-14)
 
 Full Changelog: [v0.20.0...v0.21.0](https://github.com/reductoai/reducto-node-sdk/compare/v0.20.0...v0.21.0)
