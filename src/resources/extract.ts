@@ -149,7 +149,7 @@ export interface ExtractUsage {
 }
 
 export interface ExtractUsageBreakdown {
-  extract_model: 'Extract' | 'Deep Extract';
+  extract_model: 'Extract' | 'Deep Extract' | 'Deep Extract v4c';
 
   charts?: number;
 

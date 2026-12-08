@@ -490,6 +490,11 @@ export interface EditResponse {
    * charged.
    */
   usage?: SplitAPI.ParseUsage | null;
+
+  /**
+   * Warnings about the edit, for example when no form fields were filled.
+   */
+  warnings?: Array<string> | null;
 }
 
 export interface EnrichConfig {

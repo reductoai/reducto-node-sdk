@@ -253,7 +253,13 @@ class Sdk {
     if (type.flags & ts.TypeFlags.String) return prim('string');
     if (type.flags & ts.TypeFlags.Number) return prim('number');
     if (type.flags & ts.TypeFlags.Boolean) return prim('boolean');
-    if (type.isUnion()) return union(type.types.map((t) => this.shape(t, seen)));
+    if (type.isUnion()) {
+      // TypeScript expands `boolean | null` into `true | false | null`; read the pair back as boolean.
+      const literals = type.types.filter((t) => t.flags & ts.TypeFlags.BooleanLiteral);
+      const rest = literals.length === 2 ? type.types.filter((t) => !literals.includes(t)) : type.types;
+      const members = rest.map((t) => this.shape(t, seen));
+      return union(literals.length === 2 ? [prim('boolean'), ...members] : members);
+    }
     if (type.isIntersection()) return this.shape(type.types[0]!, seen);
 
     if (c.isArrayType(type) || c.isTupleType(type)) {
